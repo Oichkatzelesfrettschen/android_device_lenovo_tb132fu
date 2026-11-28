@@ -137,9 +137,12 @@ PRODUCT_SYSTEM_PROPERTIES += \
 # values without modifying the preserved vendor partition. Lenovo advertises
 # Virtual A/B even though its public firmware populates only slot A; Pure Pixel
 # forces the classic recovery updater and never activates a B-side payload.
+# base_system.mk caps a game without a frame-rate request at 60 fps; the panel
+# runs 120 Hz, so the product value lifts that default to the panel rate.
 PRODUCT_PRODUCT_PROPERTIES += \
     debug.renderengine.backend=skiaglthreaded \
     ro.build.ab_update=false \
+    ro.surface_flinger.game_default_frame_rate_override=120 \
     ro.virtual_ab.compression.enabled=false \
     ro.virtual_ab.enabled=false \
     ro.virtual_ab.userspace.snapshots.enabled=false
